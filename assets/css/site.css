@@ -106,6 +106,75 @@ h3{font-size:clamp(20px,1.9vw,26px);line-height:1.08}
 @keyframes mq{to{transform:translateX(-50%)}}
 .sticky{position:sticky;top:88px}
 .dim{position:absolute;font:500 10px/1 var(--ff-m);letter-spacing:.16em;color:var(--gold2);text-transform:uppercase}
+/* ---- мягкая версия: теплее, плотнее, нежнее ---- */
+:root{
+ --paper:#F8F4EC; --paper2:#F0E7D8; --ink:#241F1A; --ink2:#2E2822;
+ --gold:#B78A50; --gold2:#9B7238; --dim:#6E6357;
+ --line:rgba(36,31,26,.12); --line2:rgba(36,31,26,.05);
+ --rose:#DDBBA8; --sage:#94A08B; --card:#FFFCF6;
+ --sh:0 24px 60px -38px rgba(52,38,22,.55); --sh2:0 40px 90px -50px rgba(52,38,22,.6);
+}
+body{background:var(--paper);background-image:
+ radial-gradient(90% 60% at 8% 0%,rgba(221,187,168,.30),transparent 60%),
+ radial-gradient(70% 50% at 100% 22%,rgba(183,138,80,.16),transparent 62%),
+ radial-gradient(80% 60% at 50% 100%,rgba(148,160,139,.14),transparent 60%);background-attachment:fixed}
+h1,h2,h3{letter-spacing:.012em}
+h2{font-size:clamp(30px,4.4vw,62px)}
+.lead{font-size:clamp(17px,1.5vw,20.5px);color:#5C5347}
+.sec--soft{background:linear-gradient(180deg,rgba(240,231,216,.72),rgba(248,244,236,0));border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.kick{color:var(--gold2)}
+.kick::before{background:linear-gradient(90deg,var(--gold),var(--rose))}
+/* шапка */
+.hd{background:rgba(248,244,236,.82);border-bottom:1px solid var(--line2);backdrop-filter:blur(16px) saturate(1.2)}
+/* герой */
+.hero{padding:clamp(96px,11vw,150px) 0 clamp(40px,5vw,70px);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;width:520px;height:520px;right:-160px;top:-120px;border-radius:50%;background:radial-gradient(circle,rgba(183,138,80,.22),transparent 68%);filter:blur(6px);pointer-events:none}
+.hero__grid{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(24px,4vw,56px);align-items:center;position:relative;z-index:1}
+.hero__fig{position:relative;border-radius:24px;overflow:hidden;box-shadow:var(--sh2);aspect-ratio:4/3.4;background:var(--paper2)}
+.hero__fig img{width:100%;height:100%;object-fit:cover}
+.hero__fig--duo{display:grid;grid-template-rows:1.35fr .65fr;gap:12px;background:none;box-shadow:none;overflow:visible;border-radius:0;aspect-ratio:auto}
+.hero__fig--duo .f1{border-radius:24px;overflow:hidden;box-shadow:var(--sh2);aspect-ratio:4/3.1}
+.hero__fig--duo .f2{border-radius:20px;overflow:hidden;box-shadow:var(--sh);aspect-ratio:16/7.4;border:5px solid var(--card)}
+.hero__fig--duo img{width:100%;height:100%;object-fit:cover;display:block}
+.hero__card{position:absolute;left:-16px;bottom:18px;background:var(--card);border:1px solid var(--line2);border-radius:16px;padding:14px 18px;box-shadow:var(--sh);display:flex;gap:12px;align-items:center}
+.hero__card b{font:600 22px/1 var(--ff-d);color:var(--gold2)}
+.hero__card span{font:500 10px/1.35 var(--ff-m);letter-spacing:.13em;text-transform:uppercase;color:var(--dim)}
+.tag{border-radius:999px;background:rgba(255,252,246,.8);border:1px solid var(--line)}
+.tag--b{background:linear-gradient(120deg,rgba(183,138,80,.18),rgba(221,187,168,.24));border-color:rgba(183,138,80,.35);color:var(--gold2)}
+.btn{border-radius:999px;box-shadow:0 14px 30px -18px rgba(52,38,22,.7)}
+.btn--o{border-radius:999px;background:rgba(255,252,246,.7)}
+/* характеристики */
+.spec{border:1px solid var(--line2);border-radius:20px;background:var(--card);overflow:hidden;box-shadow:var(--sh);border-top:1px solid var(--line2)}
+.spec__i{padding:26px 22px;border-right:1px solid var(--line2)}
+.spec__i b{color:var(--ink);font-size:clamp(28px,3.2vw,44px)}
+.spec__i span{color:var(--dim)}
+/* строки и карточки */
+.rows{border-top:0}
+.row{border-bottom:1px solid var(--line2);border-radius:14px}
+.row:hover{background:rgba(255,252,246,.9);box-shadow:var(--sh);padding-left:14px}
+.cards{gap:16px;background:none;border:0}
+.card{background:var(--card);border:1px solid var(--line2);border-radius:18px;box-shadow:var(--sh);transition:.35s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--sh2)}
+/* полоса фото */
+.band{border:0;border-radius:26px;margin:0 auto;width:min(1280px,92vw);overflow:hidden;box-shadow:var(--sh2)}
+.band img{border-radius:0}
+/* таблица */
+.tbl{background:var(--card);border:1px solid var(--line2);border-radius:18px;overflow:hidden;box-shadow:var(--sh)}
+.tbl th{background:rgba(240,231,216,.7)}
+/* галерея */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+.gal figure{margin:0;border-radius:18px;overflow:hidden;position:relative;box-shadow:var(--sh);background:var(--paper2)}
+.gal img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.gal figure:hover img{transform:scale(1.06)}
+.gal figcaption{position:absolute;left:12px;bottom:12px;right:12px;font:500 9.5px/1.4 var(--ff-m);letter-spacing:.14em;text-transform:uppercase;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line2);font-size:14.5px;color:#4E463B;box-shadow:0 10px 24px -20px rgba(52,38,22,.8)}
+.chip i{width:6px;height:6px;border-radius:50%;background:var(--gold);font-style:normal}
+.cta{background:linear-gradient(135deg,#2E2822,#241F1A);border-radius:26px;box-shadow:var(--sh2)}
+.mq{background:rgba(255,252,246,.6);border-color:var(--line2)}
+.draw{background:var(--card);border-radius:20px;box-shadow:var(--sh);border-color:var(--line2)}
+.fld input,.fld textarea,.fld select{background:var(--card);border-radius:12px}
+
 @media(max-width:980px){
  .hero__grid,.form,.cta__g{grid-template-columns:1fr}
  .cards{grid-template-columns:1fr 1fr}
@@ -117,3 +186,6 @@ h3{font-size:clamp(20px,1.9vw,26px);line-height:1.08}
 }
 @media(max-width:620px){.cards{grid-template-columns:1fr}.row{grid-template-columns:34px 1fr}.row b{display:none}}
 @media(prefers-reduced-motion:reduce){.r{opacity:1;transform:none}.mq__t{animation:none}}
+
+@media(max-width:980px){.hero__fig--duo{grid-template-rows:auto auto}.gal{grid-template-columns:1fr 1fr}.hero__card{left:8px}}
+@media(max-width:620px){.gal{grid-template-columns:1fr 1fr}.spec{grid-template-columns:1fr 1fr}}
